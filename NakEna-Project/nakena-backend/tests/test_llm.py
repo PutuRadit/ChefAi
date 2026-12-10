@@ -28,7 +28,7 @@ def test_generate_recipe_uses_fallback_model_after_temporary_unavailability(monk
     result = llm.generate_recipe("Buat resep")
 
     assert result == '{"recipes":[]}'
-    assert models_used == ["custom-primary-model", "gemini-3.1-flash-lite"]
+    assert models_used == ["custom-primary-model", "gemini-3.5-flash-lite"]
 
 
 def test_generate_recipe_does_not_fallback_on_quota_error(monkeypatch):

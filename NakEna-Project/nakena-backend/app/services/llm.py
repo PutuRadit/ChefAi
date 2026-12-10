@@ -7,7 +7,15 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
-FALLBACK_MODELS = ("gemini-3.1-flash-lite", "gemini-2.5-flash-lite", "gemini-2.5-flash")
+# Dicoba berurutan bila model utama membalas 404/503. Yang cepat dulu, lalu yang lebih
+# besar dan lambat. Model 2.5 sudah dihapus karena Gemini API membalas 404
+# ("no longer available") untuk model tersebut (dicek 10 Desember 2026).
+FALLBACK_MODELS = (
+    "gemini-3.5-flash-lite",
+    "gemini-3.1-flash-lite",
+    "gemini-3-flash-preview",
+    "gemini-3.5-flash",
+)
 
 
 class GeminiConfigurationError(RuntimeError):

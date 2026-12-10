@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_expire_minutes: int = 60
     gemini_api_key: SecretStr | None = None
-    gemini_model: str = "gemini-3.1-flash-lite"
+    gemini_model: str = "gemini-3.5-flash-lite"
     pixabay_api_key: SecretStr | None = None
     admin_email: EmailStr | None = None
     admin_password: SecretStr | None = None
