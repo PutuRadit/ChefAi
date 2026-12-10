@@ -328,6 +328,7 @@
       saveProgress();
       byId("prep-stage").hidden = true;
       byId("cooking-grid").hidden = false;
+      byId("toggle-voice-btn").hidden = false;
       renderStep(true);
     });
     byId("next-step-btn").addEventListener("click", async () => {
@@ -414,8 +415,10 @@
     byId("restart-cooking-btn").addEventListener("click", () => {
       finishDialog.close();
       pauseTimer();
+      stopSpeaking();
       timer.touched = false;
       started = false;
+      byId("toggle-voice-btn").hidden = true;
       completed.clear();
       checked.clear();
       renderIngredients();
@@ -474,7 +477,8 @@
     });
 
     if (total) {
-      byId("toggle-voice-btn").hidden = false;
+      // Pembacaan langkah hanya tersedia setelah pengguna menekan "Mulai memasak".
+      byId("toggle-voice-btn").hidden = !started;
       byId("toggle-voice-btn").setAttribute("aria-pressed", "false");
       const supportsSpeechSynthesis = "speechSynthesis" in window
         && "SpeechSynthesisUtterance" in window;
@@ -488,7 +492,7 @@
       });
       if (!supportsSpeechSynthesis && !nativeIndonesianVoiceAvailable()) {
         byId("toggle-voice-btn").addEventListener("click", async () => {
-          if (voiceMode === "silent") return;
+          if (!started || voiceMode === "silent") return;
           const choice = await requestVoiceFallback();
           if (choice === "install") {
             window.NakEnaTts?.installIndonesianVoiceData();
@@ -503,7 +507,7 @@
       } else {
         byId("toggle-voice-btn").addEventListener("click", async () => {
           if (speech) { stopSpeaking(); return; }
-          if (waitingForVoice || voiceMode === "silent") return;
+          if (!started || waitingForVoice || voiceMode === "silent") return;
           waitingForVoice = true;
           byId("toggle-voice-btn").disabled = true;
           try {
